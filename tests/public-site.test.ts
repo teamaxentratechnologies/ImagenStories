@@ -192,3 +192,20 @@ test('SEO files allow crawling and omit noindex', () => {
   assert.match(robotsTxt, /Allow:\s*\//);
   assert.equal(/Disallow:\s*\/\s*$/m.test(robotsTxt), false);
 });
+
+test('vercel.json configures SPA fallback rewrite without conflicting redirects', () => {
+  const root = process.cwd();
+  const vercelConfigPath = path.join(root, 'vercel.json');
+  const raw = fs.readFileSync(vercelConfigPath, 'utf8');
+  const config = JSON.parse(raw) as {
+    rewrites?: Array<{ source: string; destination: string }>;
+    redirects?: unknown[];
+  };
+
+  assert.equal(config.redirects, undefined);
+  assert.ok(Array.isArray(config.rewrites) && config.rewrites.length > 0);
+  assert.deepEqual(config.rewrites[0], {
+    source: '/(.*)',
+    destination: '/index.html',
+  });
+});
