@@ -1,0 +1,304 @@
+@import 'tailwindcss';
+
+@theme {
+  /* Approved primary brand palette */
+  --color-obsidian: #0b0b0b;
+  --color-champagne: #c6a66b;
+  --color-champagne-dark: #a5864d;
+  --color-champagne-text: #7e6435;
+  --color-champagne-soft: #e5d3ae;
+  --color-ivory: #f7f3eb;
+  --color-ivory-deep: #efe9dc;
+  --color-charcoal: #292929;
+  --color-charcoal-soft: #4a4a4a;
+  --color-studio-white: #ffffff;
+
+  /* Semantic surfaces & borders */
+  --color-surface-dark-elevated: #161616;
+  --color-surface-operational: #faf8f4;
+
+  /* Typography stacks (local font files pending; system fallbacks active, zero CDN requests) */
+  --font-display: 'DM Serif Display', Georgia, Cambria, serif;
+  --font-sans: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+  /* Subtle foundational timing */
+  --ease-editorial: cubic-bezier(0.16, 1, 0.3, 1);
+  --duration-ui-fast: 150ms;
+  --duration-ui-base: 200ms;
+
+  /* Radius scale */
+  --radius-control: 2px;
+  --radius-surface: 0px;
+}
+
+:root {
+  color-scheme: light;
+
+  /* Surfaces */
+  --surface-obsidian: #0b0b0b;
+  --surface-dark-elevated: #161616;
+  --surface-charcoal: #292929;
+  --surface-ivory: #f7f3eb;
+  --surface-ivory-deep: #efe9dc;
+  --surface-white: #ffffff;
+  --surface-operational: #faf8f4;
+
+  /* Text */
+  --text-on-dark: #f7f3eb;
+  --text-on-dark-muted: rgba(247, 243, 235, 0.72);
+  --text-on-light: #0b0b0b;
+  --text-on-light-body: #292929;
+  --text-on-light-muted: #4a4a4a;
+
+  /* Accents & WCAG AA contrast pairs */
+  --accent-gold: #c6a66b;
+  --accent-gold-soft: #e5d3ae;
+  --accent-gold-border: #a5864d;
+  --accent-gold-text-light: #7e6435;
+
+  /* Borders & Hairlines */
+  --border-on-dark: rgba(255, 255, 255, 0.12);
+  --border-on-light: rgba(41, 41, 41, 0.12);
+
+  /* Feedback */
+  --status-success: #065f46;
+  --status-warning: #78350f;
+  --status-error: #991b1b;
+
+  /* Interaction */
+  --focus-ring-dark: #c6a66b;
+  --focus-ring-light: #7e6435;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--surface-obsidian);
+    color: var(--text-on-light-body);
+    scroll-behavior: smooth;
+    scroll-padding-top: 5.5rem;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-size-adjust: 100%;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    min-height: 100dvh;
+    overflow-x: clip;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  .font-serif-display {
+    font-family: var(--font-display);
+    font-weight: 400;
+    text-wrap: balance;
+  }
+
+  button,
+  a,
+  input,
+  select,
+  textarea {
+    font-family: var(--font-sans);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--focus-ring-dark);
+    outline-offset: 2px;
+  }
+
+  main.bg-ivory :focus-visible,
+  main.bg-white :focus-visible,
+  .bg-ivory :focus-visible,
+  .bg-ivory-deep :focus-visible,
+  .bg-white :focus-visible,
+  .bg-surface-operational :focus-visible {
+    outline-color: var(--focus-ring-light);
+  }
+
+  /* Re-scope dark surfaces nested inside light shells so focus rings stay high-contrast */
+  .bg-obsidian :focus-visible,
+  .bg-charcoal :focus-visible {
+    outline-color: var(--focus-ring-dark);
+  }
+}
+
+/* Fluid editorial & operational typography utilities */
+.type-display-hero {
+  font-family: var(--font-display);
+  font-size: clamp(2.25rem, 4.6vw, 4.25rem);
+  line-height: 1.08;
+  letter-spacing: -0.015em;
+  font-weight: 400;
+  text-wrap: balance;
+}
+
+.type-page-heading {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 3.6vw, 3.25rem);
+  line-height: 1.12;
+  letter-spacing: -0.015em;
+  font-weight: 400;
+  text-wrap: balance;
+}
+
+.type-section-heading {
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, 3vw, 2.75rem);
+  line-height: 1.14;
+  letter-spacing: -0.01em;
+  font-weight: 400;
+  text-wrap: balance;
+}
+
+.type-card-heading {
+  font-family: var(--font-display);
+  font-size: clamp(1.25rem, 1.8vw, 1.5rem);
+  line-height: 1.25;
+  font-weight: 400;
+}
+
+.type-kicker {
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  line-height: 1.3;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@keyframes subtleMarquee {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes navPanelReveal {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes navOverlayFade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.animate-editorial-marquee {
+  animation: subtleMarquee 36s linear infinite;
+}
+
+.nav-panel-enter {
+  animation: navPanelReveal 180ms var(--ease-editorial) both;
+}
+
+.nav-overlay-enter {
+  animation: navOverlayFade 180ms var(--ease-editorial) both;
+}
+
+/* Luxury animated hairline underline (CSS GPU transform only) */
+.editorial-underline {
+  position: relative;
+}
+
+.editorial-underline::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  background-color: currentColor;
+  transform: scaleX(0);
+  transform-origin: right center;
+  transition: transform 320ms var(--ease-editorial);
+}
+
+.editorial-underline:hover::after,
+.editorial-underline:focus-visible::after {
+  transform: scaleX(1);
+  transform-origin: left center;
+}
+
+/* Subtle gold hairline border highlight on hover */
+.luxury-border-accent {
+  position: relative;
+  overflow: hidden;
+}
+
+.luxury-border-accent::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border: 1px solid rgba(198, 166, 107, 0.55);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 280ms var(--ease-editorial);
+}
+
+.luxury-border-accent:hover::before,
+.luxury-border-accent:focus-within::before {
+  opacity: 1;
+}
+
+/* Lenis smooth scrolling hygiene (never overrides native scrolling on locked overlays) */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+/* Performance hint applied only during active animations */
+.motion-gpu {
+  will-change: transform, opacity;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-editorial-marquee,
+  .animate-pulse,
+  .animate-spin,
+  .nav-panel-enter,
+  .nav-overlay-enter {
+    animation: none !important;
+  }
+  .editorial-underline::after,
+  .luxury-border-accent::before {
+    transition: none !important;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}

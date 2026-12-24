@@ -1,0 +1,6 @@
+dist/
+node_modules/
+bun.lock
+public/assets/aistudio/
+docs/Imagen_Stories_Master_Project_Specification_v1.0.md
+docs/master-project-specification.md
