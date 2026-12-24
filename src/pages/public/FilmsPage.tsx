@@ -5,7 +5,6 @@ import { CONTENT_PROVENANCE } from '../../config/designSystem';
 import { getWhatsAppLinkProps } from '../../config/whatsapp';
 import { FilmItem } from '../../types';
 import { useDocumentMeta } from '../../hooks/useDocumentMeta';
-import { DemoNoticeBanner } from '../../components/shared/DemoNoticeBanner';
 import { Breadcrumbs } from '../../components/shared/Breadcrumbs';
 import { ROUTES } from '../../config/routes';
 import { Button } from '../../components/ui/Button';
@@ -17,8 +16,9 @@ export function FilmsPage() {
   const [selectedFilm, setSelectedFilm] = useState<FilmItem | null>(null);
 
   useDocumentMeta({
-    title: 'Films & Showreels | Imagen Stories',
-    description: 'Demonstration cinema showreel showcase for Imagen Stories Pune.',
+    title: 'Films & Showreels | Imagen Stories Pune',
+    description:
+      'Explore cinematic wedding and editorial filmmaking concepts by Imagen Stories in Pune, Maharashtra.',
   });
 
   return (
@@ -35,17 +35,14 @@ export function FilmsPage() {
         <h1 className="font-serif-display text-4xl md:text-5xl mt-3 leading-[1.08]">
           Narrative wedding films crafted for the big screen
         </h1>
-        <p className="mt-4 text-sm md:text-base text-ivory/70 max-w-2xl leading-relaxed">
+        <p className="mt-4 text-sm md:text-base text-ivory/75 max-w-2xl leading-relaxed">
           Anamorphic lensing, ambient natural audio, and film-emulation grading — directed in Pune
           for families who value quiet intimacy over fleeting trends.
         </p>
 
-        <DemoNoticeBanner
-          tone="dark"
-          label="Showreel Preview Mode · F05 Planned"
-          message={CONTENT_PROVENANCE.filmsDisclaimer}
-          className="mt-8"
-        />
+        <p className="mt-8 text-xs text-ivory/65 pb-4 border-b border-white/10">
+          {CONTENT_PROVENANCE.filmsDisclaimer}
+        </p>
 
         <div className="mt-12 space-y-14">
           {SHOWREEL_FILMS.map((film, idx) => (
@@ -83,17 +80,15 @@ export function FilmsPage() {
 
               <EditorialReveal className={`lg:col-span-5 ${idx % 2 === 1 ? 'lg:order-1' : ''}`}>
                 <p className="text-xs text-champagne tabular-nums">
-                  0{idx + 1}. {film.year} · {film.duration}
+                  0{idx + 1}. {film.format}
                 </p>
                 <h2 className="font-serif-display text-3xl md:text-4xl mt-2">{film.title}</h2>
-                <p className="text-xs text-ivory/68 mt-2">
-                  {film.subtitle} · {film.format}
-                </p>
+                <p className="text-xs text-ivory/68 mt-2">{film.subtitle}</p>
                 <p className="mt-4 text-sm md:text-[15px] leading-[1.7] text-ivory/80">
                   {film.synopsis}
                 </p>
                 <p className="mt-6 text-xs text-ivory/65">
-                  Credit: {film.director} · {film.location}
+                  {film.location} · {film.director}
                 </p>
               </EditorialReveal>
             </article>
@@ -103,19 +98,24 @@ export function FilmsPage() {
         <div className="mt-14 pt-10 border-t border-white/12 flex flex-col md:flex-row md:items-center md:justify-between gap-5">
           <div>
             <h2 className="font-serif-display text-3xl text-ivory">Commission a wedding film</h2>
-            <p className="text-sm text-ivory/72 mt-1.5">
-              Reach out on WhatsApp for Cinematic Videography packages, timelines, and dates.
+            <p className="text-sm text-ivory/75 mt-1.5">
+              Reach out for Cinematic Videography packages, timelines, and available dates.
             </p>
           </div>
-          <Button
-            {...getWhatsAppLinkProps({ serviceName: 'Cinematic Videography' })}
-            variant="gold"
-            size="lg"
-            aria-label="Book Now for Cinematic Videography on WhatsApp (opens in a new tab)"
-          >
-            Book Now
-            <ArrowRight className="w-4 h-4" aria-hidden="true" />
-          </Button>
+          <div className="flex flex-wrap items-center gap-3">
+            <Button to={`${ROUTES.booking}?service=cinematic-videography`} variant="gold" size="lg">
+              Enquire for Film
+              <ArrowRight className="w-4 h-4" aria-hidden="true" />
+            </Button>
+            <Button
+              {...getWhatsAppLinkProps({ serviceName: 'Cinematic Videography' })}
+              variant="outline-light"
+              size="lg"
+              aria-label="WhatsApp for Cinematic Videography (opens in a new tab)"
+            >
+              WhatsApp Us
+            </Button>
+          </div>
         </div>
       </section>
 
@@ -123,11 +123,7 @@ export function FilmsPage() {
         open={Boolean(selectedFilm)}
         onClose={() => setSelectedFilm(null)}
         title={selectedFilm?.title}
-        subtitle={
-          selectedFilm
-            ? `${selectedFilm.subtitle} · ${selectedFilm.duration} · ${selectedFilm.format}`
-            : undefined
-        }
+        subtitle={selectedFilm ? `${selectedFilm.subtitle} · ${selectedFilm.format}` : undefined}
         tone="dark"
       >
         {selectedFilm && (
@@ -140,25 +136,32 @@ export function FilmsPage() {
             >
               <div className="absolute inset-0 bg-obsidian/50 flex flex-col items-center justify-center p-6 text-center">
                 <p className="font-serif-display text-2xl text-ivory">Film Reel Preview</p>
-                <p className="text-xs text-ivory/75 mt-2 max-w-sm">
-                  External video streaming is deferred beyond Phase F01. Showing graded master frame
-                  and film details.
+                <p className="text-xs text-ivory/78 mt-2 max-w-sm">
+                  Full showreel video streaming is not hosted here yet. Message Imagen Stories on
+                  WhatsApp to request private film links.
                 </p>
               </div>
             </MediaFrame>
             <p className="text-sm text-ivory/80 leading-relaxed">{selectedFilm.synopsis}</p>
-            <p className="text-xs text-ivory/60 pt-3 border-t border-white/10">
-              Director: {selectedFilm.director} · Filmed at {selectedFilm.location}
+            <p className="text-xs text-ivory/65 pt-3 border-t border-white/10">
+              {selectedFilm.location} · {selectedFilm.director}
             </p>
-            <div>
+            <div className="flex flex-wrap gap-3">
               <Button
-                {...getWhatsAppLinkProps({ serviceName: 'Cinematic Videography' })}
+                to={`${ROUTES.booking}?service=cinematic-videography`}
                 variant="gold"
                 size="md"
-                aria-label="Book Now for Cinematic Videography on WhatsApp (opens in a new tab)"
               >
-                Book Now
+                Enquire for Film
                 <ArrowRight className="w-4 h-4" aria-hidden="true" />
+              </Button>
+              <Button
+                {...getWhatsAppLinkProps({ serviceName: 'Cinematic Videography' })}
+                variant="outline-light"
+                size="md"
+                aria-label="WhatsApp for Cinematic Videography (opens in a new tab)"
+              >
+                WhatsApp Us
               </Button>
             </div>
           </div>

@@ -1,20 +1,19 @@
 import React from 'react';
 import { ArrowRight, ExternalLink } from 'lucide-react';
-import { BRAND_CONFIG, CONTENT_PROVENANCE } from '../../config/designSystem';
+import { BRAND_CONFIG } from '../../config/designSystem';
 import { STUDIO_METRICS, TEAM_MEMBERS } from '../../data/mockData';
 import { ROUTES } from '../../config/routes';
 import { getWhatsAppLinkProps } from '../../config/whatsapp';
 import { useDocumentMeta } from '../../hooks/useDocumentMeta';
-import { DemoNoticeBanner } from '../../components/shared/DemoNoticeBanner';
 import { Breadcrumbs } from '../../components/shared/Breadcrumbs';
 import { Button } from '../../components/ui/Button';
 import { SectionHeader } from '../../components/ui/SectionHeader';
 
 export function AboutPage() {
   useDocumentMeta({
-    title: 'About Imagen Stories (Demo) | Pune, Maharashtra',
+    title: 'About Imagen Stories | Pune, Maharashtra',
     description:
-      'About preview for Imagen Stories, founded by Dalvi Yash Vilas (8 years of experience, user-provided; confirm before publication) in Pune, Maharashtra.',
+      'Learn about Imagen Stories, a photography and cinematic filmmaking studio founded by Dalvi Yash Vilas in Pune, Maharashtra.',
   });
 
   return (
@@ -29,17 +28,17 @@ export function AboutPage() {
                 className="mb-5"
               />
               <p className="text-xs font-medium tracking-[0.16em] uppercase text-champagne">
-                About Preview · {BRAND_CONFIG.location}
+                About · {BRAND_CONFIG.location}
               </p>
               <h1 className="font-serif-display text-4xl md:text-5xl mt-3 leading-[1.08]">
                 {BRAND_CONFIG.tagline}
               </h1>
-              <p className="mt-6 text-[15px] leading-[1.75] text-ivory/75 max-w-xl">
-                Imagen Stories is a photography and cinematic filmmaking platform led by{' '}
+              <p className="mt-6 text-[15px] leading-[1.75] text-ivory/78 max-w-xl">
+                Imagen Stories is a photography and cinematic filmmaking studio led by{' '}
                 <strong className="font-medium text-ivory">{BRAND_CONFIG.founder.name}</strong> (
-                {BRAND_CONFIG.founder.experienceLabel}; {BRAND_CONFIG.founder.provenanceNote}),
-                based in {BRAND_CONFIG.location}. Official studio biography, founding date, address,
-                logo, and team roster remain pending confirmation before publication.
+                {BRAND_CONFIG.founder.experienceLabel}), based in {BRAND_CONFIG.location}. Full
+                studio biography, official portrait, street address, and appointment hours remain
+                pending confirmation.
               </p>
             </div>
 
@@ -58,15 +57,15 @@ export function AboutPage() {
           <div className="lg:col-span-6 flex flex-col">
             <div className="flex-1 min-h-[300px] sm:min-h-[360px] bg-white/5 border border-white/15 p-6 sm:p-8 md:p-10 flex flex-col justify-between gap-6">
               <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] uppercase tracking-[0.16em] text-champagne">
-                <span>Neutral Placeholder Frame</span>
-                <span>Not a Real Portrait</span>
+                <span>Founder Profile</span>
+                <span>Portrait Pending</span>
               </div>
               <div className="space-y-3">
                 <p className="font-serif-display text-5xl md:text-6xl text-champagne">DY</p>
                 <p className="font-serif-display text-2xl text-ivory">
                   {BRAND_CONFIG.founder.name}
                 </p>
-                <p className="text-xs text-ivory/65 leading-relaxed max-w-md">
+                <p className="text-xs text-ivory/68 leading-relaxed max-w-md">
                   {BRAND_CONFIG.founder.portraitPlaceholderNotice}
                 </p>
               </div>
@@ -76,7 +75,7 @@ export function AboutPage() {
                 rel="noreferrer"
                 className="inline-flex items-center gap-2 text-xs text-champagne hover:text-champagne-soft transition-colors underline underline-offset-4 w-fit"
               >
-                Official Instagram {BRAND_CONFIG.social.instagramHandle}
+                Instagram {BRAND_CONFIG.social.instagramHandle}
                 <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
               </a>
             </div>
@@ -85,16 +84,11 @@ export function AboutPage() {
       </section>
 
       <section className="max-w-[1320px] mx-auto px-5 md:px-10 py-16 md:py-20 space-y-12">
-        <DemoNoticeBanner
-          label="Content Provenance (F01.C1)"
-          message={`${CONTENT_PROVENANCE.mediaDisclaimer} Complete brand storytelling is planned for Phase F02.`}
-        />
-
         <div>
           <SectionHeader
-            kicker="Studio Roles · Pending Confirmation"
-            title="Founder profile & placeholder role slots"
-            description="Only Dalvi Yash Vilas (user-provided; confirm before publication) is listed by name. Additional collaborator slots are neutral placeholders."
+            kicker="Studio Roles"
+            title="Leadership & creative disciplines"
+            description="Only Dalvi Yash Vilas is currently listed by name. Additional collaborator profiles will be published once confirmed."
             tone="light"
           />
 
@@ -109,7 +103,7 @@ export function AboutPage() {
                     {member.initials}
                   </span>
                   <span className="text-xs uppercase tracking-[0.14em] text-ivory/65 mt-3">
-                    {member.id === 'team-founder' ? 'Portrait Pending' : 'Placeholder Slot'}
+                    {member.id === 'team-founder' ? 'Portrait Pending' : 'Details Pending'}
                   </span>
                 </div>
                 <div className="p-6">
@@ -128,24 +122,24 @@ export function AboutPage() {
         <div className="pt-12 border-t border-charcoal/12 flex flex-col md:flex-row md:items-center md:justify-between gap-6">
           <div>
             <h3 className="font-serif-display text-3xl text-obsidian">
-              Studio address &amp; hours pending confirmation
+              Connect with Imagen Stories
             </h3>
             <p className="text-sm text-charcoal-soft mt-2">
               {BRAND_CONFIG.contact.addressLabel} · {BRAND_CONFIG.contact.hoursLabel}
             </p>
           </div>
           <div className="flex flex-wrap items-center gap-3">
-            <Button
-              {...getWhatsAppLinkProps()}
-              variant="obsidian"
-              size="lg"
-              aria-label="Book Now on WhatsApp (opens in a new tab)"
-            >
-              Book Now
+            <Button to={ROUTES.booking} variant="obsidian" size="lg">
+              Enquiry Form
               <ArrowRight className="w-4 h-4" aria-hidden="true" />
             </Button>
-            <Button to={ROUTES.booking} variant="outline-dark" size="lg">
-              Enquiry Preview
+            <Button
+              {...getWhatsAppLinkProps()}
+              variant="outline-dark"
+              size="lg"
+              aria-label="Chat on WhatsApp (opens in a new tab)"
+            >
+              WhatsApp Us
             </Button>
           </div>
         </div>

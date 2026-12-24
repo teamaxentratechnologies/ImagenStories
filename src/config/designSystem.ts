@@ -1,13 +1,9 @@
 /**
  * Imagen Stories — Centralized Brand Identity & Design System Configuration
  *
- * Phase F02.4 Preview (Baseline v0.1.0)
- * Single source of truth for brand identity, temporary wordmark config,
+ * Single source of truth for brand identity, typographic wordmark config,
  * approved core palette, WCAG AA semantic colours, fluid typography scale,
  * spacing, radius, surface, elevation, interaction tokens, and UI variants.
- *
- * NOTE: Temporary wordmark and demo photography are replaceable placeholders,
- * not the officially approved company logo or real client commissions.
  */
 
 export const BRAND_CONFIG = {
@@ -21,19 +17,19 @@ export const BRAND_CONFIG = {
     experienceLabel: '8 years of experience',
     provenanceNote: 'User-provided; confirm before publication',
     portraitPlaceholderNotice:
-      'Neutral demo placeholder frame — not an actual photograph of Dalvi Yash Vilas.',
+      'Portrait pending confirmation. Replace with an official studio photograph of Dalvi Yash Vilas once available.',
   },
   social: {
     instagramUrl: 'https://www.instagram.com/imagenstories/',
     instagramHandle: '@imagenstories',
-    otherSocialsStatus: 'Other official social / YouTube URLs pending confirmation',
+    otherSocialsStatus: 'Additional official social profiles pending confirmation',
   },
   contact: {
     emailLabel: 'Official email pending confirmation',
-    phoneLabel: 'Official phone pending confirmation',
-    addressLabel: 'Pune, Maharashtra, India (studio address pending confirmation)',
+    phoneLabel: '+91 90672 52264',
+    addressLabel: 'Pune, Maharashtra, India (studio street address pending confirmation)',
     hoursLabel: 'Appointment hours pending confirmation',
-    logoStatus: 'Official logo pending confirmation (temporary typographic wordmark active)',
+    logoStatus: 'Official SVG logo pending confirmation (typographic wordmark active)',
   },
   artDirection: [
     'Luxury editorial photography',
@@ -46,43 +42,26 @@ export const BRAND_CONFIG = {
 } as const;
 
 /**
- * Replaceable configuration for the temporary typographic wordmark.
- * Treated strictly as a demonstration identity until an official logo is supplied.
+ * Replaceable configuration for the typographic wordmark.
  */
 export const BRAND_WORDMARK_CONFIG = {
   text: 'Imagen Stories',
   monogram: 'IS',
   isOfficialLogo: false,
   replacementNote:
-    'Temporary serif typography-based wordmark active for F02.R2 Preview. Replace via BrandWordmark and BRAND_WORDMARK_CONFIG once the official SVG logo is approved.',
+    'Typographic serif wordmark active. Replace via BrandWordmark and BRAND_WORDMARK_CONFIG once the official SVG logo is approved.',
   accessibleLabel: 'Imagen Stories',
 } as const;
 
 export const CONTENT_PROVENANCE = {
-  demoNoticeLabel: 'Fictional Demo Content',
   mediaDisclaimer:
-    'Replaceable demo media placeholder — not actual client work or confirmed studio personnel.',
+    'Representative imagery shown — request recent client work samples directly on WhatsApp.',
   pricingDisclaimer:
-    'Illustrative fictional demo pricing only — official packages and quotes are planned for Phase F06.',
+    'All collections are custom-quoted based on dates, locations, ceremonies, and deliverables. Contact us on WhatsApp or via the enquiry form for current pricing.',
   storiesDisclaimer:
-    'Fictional placeholder stories, sample venues, camera notes, and credits for demo preview only.',
+    'Representative visual studies illustrating our editorial presentation. Request full client galleries on WhatsApp.',
   filmsDisclaimer:
-    'Placeholder film stills and sample metadata only — hosted video streaming is not active in this preview.',
-  testimonialsDisclaimer:
-    'Placeholder quote frames illustrating layout only — no real client endorsement is implied.',
-  bookingPlannedNotice:
-    'Booking & Enquiry is planned for Phase F07. This preview uses predefined fictional fixtures only and does not collect personal details, confirm bookings, or process payments.',
-  contactPlannedNotice:
-    'Direct contact, email, WhatsApp, and phone actions are planned for later phases. Official contact details remain pending confirmation.',
-} as const;
-
-export const DEMO_MODE_CONFIG = {
-  enabled: true,
-  appVersion: 'Imagen Stories v0.1.0',
-  phaseLabel: 'F02.R2 Preview',
-  disclaimer:
-    'Frontend demonstration preview using fictional placeholder content, memory-only demo identity sessions, and local browser storage for mock records only. No real authentication, payments, messaging, or booking submissions are active.',
-  mediaNotice: CONTENT_PROVENANCE.mediaDisclaimer,
+    'Representative stills and film concepts. Hosted video streaming is not active yet — request private film links on WhatsApp.',
 } as const;
 
 /**
@@ -104,7 +83,7 @@ export const COLOR_PALETTE = {
 } as const;
 
 /**
- * Semantic colour mapping across Public Website, Client Lounge, and Studio Manager.
+ * Semantic colour mapping across the public website.
  * Champagne Gold (#C6A66B) is restrained to dark-surface accents, borders, and primary buttons;
  * small text on light ivory/white surfaces uses champagneText (#7E6435) for WCAG AA contrast.
  */
@@ -179,9 +158,9 @@ export const TYPOGRAPHY = {
     status: 'pending_local_assets' as const,
     headingFallbackStack: "'DM Serif Display', Georgia, Cambria, serif",
     bodyFallbackStack: "'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif",
-    note: 'Authorized local DM Serif Display and DM Sans font files are not yet bundled. System serif/sans fallbacks are active with zero external CDN requests.',
+    note: 'Local DM Serif Display and DM Sans font files are not yet bundled. System serif/sans fallbacks are active with zero external CDN requests.',
   },
-  note: 'System serif/sans fallbacks active in offline demo (zero external font CDN requests; local font binaries pending).',
+  note: 'System serif/sans fallbacks active (zero external font CDN requests; local font binaries pending).',
   weights: {
     regular: 400,
     medium: 500,
@@ -300,7 +279,6 @@ export const FORM_CONTROL_STYLES = {
 export const BUTTON_STYLES = {
   base: 'inline-flex items-center justify-center gap-2 font-medium tracking-[0.015em] whitespace-nowrap shrink-0 transition-colors duration-200 ease-[cubic-bezier(0.16,1,0.3,1)] cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 disabled:opacity-50 disabled:cursor-not-allowed disabled:pointer-events-none',
   variants: {
-    // Existing F01 variants preserved verbatim in API
     gold: 'bg-champagne text-obsidian hover:bg-champagne-soft active:bg-champagne-dark active:text-obsidian border border-transparent focus-visible:outline-champagne',
     obsidian:
       'bg-obsidian text-ivory hover:bg-charcoal active:bg-obsidian border border-transparent focus-visible:outline-champagne-text',
@@ -314,7 +292,6 @@ export const BUTTON_STYLES = {
       'bg-transparent text-charcoal hover:text-obsidian hover:bg-charcoal/6 active:bg-charcoal/10 border border-transparent focus-visible:outline-champagne-text',
     'ghost-light':
       'bg-transparent text-ivory/85 hover:text-ivory hover:bg-white/10 active:bg-white/15 border border-transparent focus-visible:outline-champagne',
-    // F02.1 semantic aliases
     primary:
       'bg-champagne text-obsidian hover:bg-champagne-soft active:bg-champagne-dark border border-transparent focus-visible:outline-champagne',
     secondary:
@@ -333,20 +310,10 @@ export const BUTTON_STYLES = {
   },
 } as const;
 
-export type StatusTone = 'success' | 'active' | 'warning' | 'neutral' | 'error';
-
-export const STATUS_INDICATOR_STYLES: Record<StatusTone, string> = {
-  success: 'text-emerald-800',
-  active: 'text-champagne-text',
-  warning: 'text-amber-900',
-  neutral: 'text-charcoal-soft',
-  error: 'text-red-800',
-};
-
 export const FEEDBACK_MESSAGES = {
-  loading: 'Loading studio records…',
+  loading: 'Loading content…',
   emptyTitle: 'No matching items',
-  emptyDescription: 'Adjust your filters or check back after new demonstration entries are added.',
+  emptyDescription: 'Adjust your filters or explore another category.',
   errorTitle: 'Unable to display content',
   errorDescription: 'Something unexpected interrupted this view. Please reload or return home.',
 } as const;

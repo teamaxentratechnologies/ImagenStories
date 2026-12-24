@@ -2,7 +2,6 @@ import React, { useMemo, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { AnimatePresence, motion } from 'motion/react';
 import { ArrowRight } from 'lucide-react';
-import { CONTENT_PROVENANCE } from '../../../config/designSystem';
 import { MOTION_DURATIONS, MOTION_EASING, MOTION_STAGGER } from '../../../config/motion';
 import { getGroupedPhotographyServices, getServiceNavLink } from '../../../config/navigation';
 import { ROUTES } from '../../../config/routes';
@@ -100,7 +99,7 @@ export function ServicesMegaMenu({ id, open, onClose }: ServicesMegaMenuProps) {
 
                 <div className="col-span-3 pt-4 border-t border-white/12 flex items-center justify-between gap-4">
                   <p className="text-xs text-ivory/68">
-                    11 photography &amp; filmmaking disciplines derived from the central catalogue.
+                    11 photography &amp; cinematic filmmaking disciplines.
                   </p>
                   <Link
                     to={ROUTES.services}
@@ -127,18 +126,13 @@ export function ServicesMegaMenu({ id, open, onClose }: ServicesMegaMenuProps) {
                       <ServiceMediaVisual service={previewService} aspectClass="aspect-[16/10]" />
                       <div className="space-y-1">
                         <p className="text-[11px] uppercase tracking-[0.12em] text-champagne">
-                          {previewService.mediaRef.isDemoPlaceholder
-                            ? 'Replaceable Demo Reference'
-                            : 'Catalogue Preview'}
+                          {previewService.category}
                         </p>
                         <p className="font-serif-display text-xl text-ivory leading-snug">
                           {previewService.name}
                         </p>
                         <p className="text-xs text-ivory/70 leading-relaxed line-clamp-2">
                           {previewService.shortDescription}
-                        </p>
-                        <p className="text-[11px] text-ivory/62 pt-1">
-                          {CONTENT_PROVENANCE.mediaDisclaimer}
                         </p>
                       </div>
                     </motion.div>

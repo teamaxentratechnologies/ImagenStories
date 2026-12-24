@@ -15,17 +15,6 @@ import { MotionContext } from './motionContext';
 
 gsap.registerPlugin(ScrollTrigger);
 
-function isOperationalPortalPath(pathname: string): boolean {
-  return (
-    pathname === '/client' ||
-    pathname.startsWith('/client/') ||
-    pathname === '/admin' ||
-    pathname.startsWith('/admin/') ||
-    pathname === '/studio' ||
-    pathname.startsWith('/studio/')
-  );
-}
-
 function readPreloaderAlreadySeen(): boolean {
   if (typeof window === 'undefined') return true;
   try {
@@ -45,18 +34,18 @@ function markPreloaderSeen(): void {
 }
 
 /**
- * Centralized motion coordinator for Imagen Stories (F02.R2).
+ * Centralized motion coordinator for Imagen Stories.
  *
  * Architectural guarantees:
  * - Single Lenis smooth-scroll instance driven inside GSAP's ticker (zero duplicate rAF loops).
- * - Lenis is active ONLY on non-reduced-motion desktop public routes (never inside Client Lounge
- *   or Studio Manager, never on mobile/touch, never when an overlay locks body scroll).
+ * - Lenis is active only on non-reduced-motion desktop routes (never on mobile/touch,
+ *   and never when an overlay locks body scroll).
  * - Every listener, ticker callback, ScrollTrigger, and Lenis instance is cleaned up on unmount.
  * - Wraps the application in Motion's `<MotionConfig reducedMotion="user">`.
  */
 export function MotionProvider({ children }: { children: React.ReactNode }) {
   const location = useLocation();
-  const isPublicRoute = !isOperationalPortalPath(location.pathname);
+  const isPublicRoute = true;
 
   const [profile, setProfile] = useState<MotionProfile>(() =>
     resolveMotionProfile(readBrowserMotionEnvironment())

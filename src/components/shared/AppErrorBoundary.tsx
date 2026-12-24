@@ -56,9 +56,7 @@ export class AppErrorBoundary extends React.Component<
         <div className="max-w-lg w-full border border-champagne/40 bg-white/5 p-8 space-y-5">
           <div className="flex items-center gap-3 text-champagne">
             <AlertTriangle className="w-6 h-6 shrink-0" aria-hidden="true" />
-            <p className="text-xs font-medium uppercase tracking-[0.16em]">
-              Application Recovery · Demo Mode
-            </p>
+            <p className="text-xs font-medium uppercase tracking-[0.16em]">Display Recovery</p>
           </div>
           <h1 className="font-serif-display text-3xl text-ivory">
             {BRAND_CONFIG.name} encountered a display issue

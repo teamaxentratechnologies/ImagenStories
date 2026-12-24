@@ -24,9 +24,8 @@ const MONOGRAM_CLASSES: Record<NonNullable<BrandWordmarkProps['size']>, string> 
 };
 
 /**
- * Temporary typography-based Imagen Stories wordmark.
- * Treated strictly as a demonstration identity (BRAND_WORDMARK_CONFIG.isOfficialLogo === false)
- * and replaceable from centralized brand configuration once the official logo is approved.
+ * Typographic Imagen Stories wordmark, replaceable via BRAND_WORDMARK_CONFIG
+ * once an official SVG logo is approved.
  */
 export function BrandWordmark({
   tone = 'dark',

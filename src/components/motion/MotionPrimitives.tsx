@@ -1,7 +1,6 @@
 import React, { useEffect, useRef } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { motion } from 'motion/react';
 import { MOTION_DURATIONS, MOTION_EASING, parseNumericMetric } from '../../config/motion';
 import { useMotionProfile } from './motionContext';
 
@@ -552,38 +551,5 @@ export function HorizontalShowcase({ children, className = '' }: HorizontalShowc
         {children}
       </div>
     </div>
-  );
-}
-
-/* -------------------------------------------------------------------------- */
-/* PortalEntrance — Restrained motion for Client Lounge & Studio Manager      */
-/* -------------------------------------------------------------------------- */
-
-interface PortalEntranceProps {
-  children: React.ReactNode;
-  className?: string;
-  delay?: number;
-}
-
-export function PortalEntrance({ children, className = '', delay = 0 }: PortalEntranceProps) {
-  const { profile } = useMotionProfile();
-
-  if (profile.id === 'reduced-motion') {
-    return <div className={className}>{children}</div>;
-  }
-
-  return (
-    <motion.div
-      initial={{ opacity: 0, y: 8 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{
-        duration: MOTION_DURATIONS.portalEntranceSec,
-        delay,
-        ease: MOTION_EASING.editorialTuple,
-      }}
-      className={className}
-    >
-      {children}
-    </motion.div>
   );
 }

@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { Link, NavLink, useLocation } from 'react-router-dom';
+import { NavLink, useLocation } from 'react-router-dom';
 import { ChevronDown, Menu, Search, X } from 'lucide-react';
 import { PUBLIC_PRIMARY_NAV } from '../../../config/navigation';
 import { ROUTES } from '../../../config/routes';
@@ -29,7 +29,7 @@ interface PublicHeaderProps {
  * - Compact navigation below `lg` (1024px) to eliminate tablet crowding/overflow
  * - Accessible Services mega menu disclosure button with route-active highlight (F02.R1-A01)
  * - Safe Escape-only focus restoration so opening Search/Overlay never steals focus (F02.R1-A03)
- * - Global local search trigger, full-screen menu trigger, Client Lounge & Book Now
+ * - Global local search trigger, full-screen menu trigger, and Book Now CTA
  */
 export function PublicHeader({
   megaMenuOpen,
@@ -185,14 +185,6 @@ export function PublicHeader({
         </nav>
 
         <div className="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
-          <Link
-            to={ROUTES.clientLogin}
-            onClick={handleCloseWithoutFocusSteal}
-            className="hidden xl:inline-flex items-center min-h-[44px] px-2 text-xs font-medium tracking-[0.06em] uppercase text-ivory/82 hover:text-champagne whitespace-nowrap transition-colors"
-          >
-            Client Lounge
-          </Link>
-
           <button
             type="button"
             onClick={() => {

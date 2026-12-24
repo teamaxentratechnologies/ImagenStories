@@ -88,7 +88,7 @@ export function LocalWebsiteSearch({ id, open, onClose }: LocalWebsiteSearchProp
               Search public website
             </h2>
             <p id={helperId} className="text-xs text-ivory/65 mt-0.5">
-              Indexes active public pages and all 11 photography services locally only.
+              Search pages and all 11 photography and cinema services.
             </p>
           </div>
           <button
@@ -117,7 +117,7 @@ export function LocalWebsiteSearch({ id, open, onClose }: LocalWebsiteSearchProp
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               aria-describedby={helperId}
-              placeholder="Search services, portfolio, films, booking…"
+              placeholder="Search services, portfolio, films, enquiry…"
               autoComplete="off"
               className="w-full min-h-[46px] pl-10 pr-10 py-2.5 text-sm bg-white/6 text-ivory border border-white/20 placeholder:text-ivory/60 focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-champagne focus-visible:border-champagne"
             />
@@ -152,8 +152,7 @@ export function LocalWebsiteSearch({ id, open, onClose }: LocalWebsiteSearchProp
             <div className="py-10 text-center border border-white/10 bg-white/3 px-4">
               <p className="font-serif-display text-xl text-ivory">No matching public pages</p>
               <p className="text-xs text-ivory/68 mt-1.5 max-w-sm mx-auto leading-relaxed">
-                Try keywords like “wedding”, “drone”, “portrait”, “packages”, or “films”. Private
-                portals and planned routes are excluded from public search.
+                Try keywords like “wedding”, “drone”, “portrait”, “packages”, or “films”.
               </p>
             </div>
           ) : (
@@ -194,7 +193,7 @@ export function LocalWebsiteSearch({ id, open, onClose }: LocalWebsiteSearchProp
         </div>
 
         <div className="px-4 sm:px-6 py-3 border-t border-white/10 text-[11px] text-ivory/65 flex flex-wrap items-center justify-between gap-2 shrink-0">
-          <span>Client Lounge, Studio Manager &amp; planned routes are not indexed.</span>
+          <span>Imagen Stories · Services, Portfolio &amp; Enquiries</span>
           <span>Press Esc to close</span>
         </div>
       </motion.div>

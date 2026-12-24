@@ -6,22 +6,41 @@ interface DocumentMetaOptions {
   description?: string;
 }
 
+function setMetaContent(selector: string, content: string): string {
+  const el = document.querySelector(selector);
+  const previous = el?.getAttribute('content') || '';
+  if (el) {
+    el.setAttribute('content', content);
+  }
+  return previous;
+}
+
 export function useDocumentMeta({ title, description }: DocumentMetaOptions) {
   useEffect(() => {
     const previousTitle = document.title;
-    document.title = title.includes(BRAND_CONFIG.name) ? title : `${title} — ${BRAND_CONFIG.name}`;
+    const resolvedTitle = title.includes(BRAND_CONFIG.name)
+      ? title
+      : `${title} — ${BRAND_CONFIG.name}`;
+    document.title = resolvedTitle;
 
-    const metaDesc = document.querySelector('meta[name="description"]');
-    const previousDesc = metaDesc?.getAttribute('content') || '';
-    if (metaDesc && description) {
-      metaDesc.setAttribute('content', description);
-    }
+    const prevOgTitle = setMetaContent('meta[property="og:title"]', resolvedTitle);
+    const prevTwitterTitle = setMetaContent('meta[name="twitter:title"]', resolvedTitle);
+
+    const prevDesc = description ? setMetaContent('meta[name="description"]', description) : '';
+    const prevOgDesc = description
+      ? setMetaContent('meta[property="og:description"]', description)
+      : '';
+    const prevTwitterDesc = description
+      ? setMetaContent('meta[name="twitter:description"]', description)
+      : '';
 
     return () => {
       document.title = previousTitle;
-      if (metaDesc && previousDesc) {
-        metaDesc.setAttribute('content', previousDesc);
-      }
+      if (prevOgTitle) setMetaContent('meta[property="og:title"]', prevOgTitle);
+      if (prevTwitterTitle) setMetaContent('meta[name="twitter:title"]', prevTwitterTitle);
+      if (prevDesc) setMetaContent('meta[name="description"]', prevDesc);
+      if (prevOgDesc) setMetaContent('meta[property="og:description"]', prevOgDesc);
+      if (prevTwitterDesc) setMetaContent('meta[name="twitter:description"]', prevTwitterDesc);
     };
   }, [title, description]);
 }

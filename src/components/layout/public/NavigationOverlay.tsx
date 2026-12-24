@@ -3,7 +3,7 @@ import { createPortal } from 'react-dom';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import { AnimatePresence, motion } from 'motion/react';
 import { ArrowRight, ChevronDown, X } from 'lucide-react';
-import { BRAND_CONFIG, CONTENT_PROVENANCE, DEMO_MODE_CONFIG } from '../../../config/designSystem';
+import { BRAND_CONFIG } from '../../../config/designSystem';
 import { MOTION_DURATIONS, MOTION_EASING, MOTION_STAGGER } from '../../../config/motion';
 import {
   FULLSCREEN_OVERLAY_NAV,
@@ -133,29 +133,15 @@ export function NavigationOverlay({ id, open, onClose }: NavigationOverlayProps)
                   >
                     Book Now
                   </Button>
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
-                    <Link
-                      to={ROUTES.clientLogin}
-                      onClick={onClose}
-                      className="min-h-[44px] px-4 flex items-center justify-center text-center border border-white/22 text-ivory hover:border-champagne hover:text-champagne transition-colors"
-                    >
-                      Client Lounge
-                    </Link>
-                    <Link
-                      to={ROUTES.adminLogin}
-                      onClick={onClose}
-                      className="min-h-[44px] px-4 flex items-center justify-center text-center border border-white/14 bg-white/4 text-ivory/75 hover:border-champagne hover:text-champagne transition-colors"
-                    >
-                      Studio Manager (Demo Portal)
-                    </Link>
-                  </div>
-                  <Link
+                  <Button
                     to={ROUTES.booking}
                     onClick={onClose}
-                    className="min-h-[40px] flex items-center justify-center text-xs text-ivory/70 hover:text-champagne transition-colors underline underline-offset-4"
+                    variant="outline-light"
+                    size="lg"
+                    className="w-full"
                   >
-                    Booking &amp; Enquiry Preview (Internal Demo)
-                  </Link>
+                    Enquiry Form
+                  </Button>
                 </div>
               </nav>
 
@@ -234,21 +220,15 @@ export function NavigationOverlay({ id, open, onClose }: NavigationOverlayProps)
                 <div className="space-y-2.5">
                   <MediaFrame
                     src={BRAND_IMAGES.heroCourtyard}
-                    alt="Replaceable demonstration courtyard celebration photograph"
+                    alt="Heritage courtyard wedding portrait"
                     aspectClass="aspect-[4/5]"
                     fallbackTitle="Imagen Stories"
                   />
-                  <p className="text-[11px] text-ivory/65 leading-relaxed">
-                    {CONTENT_PROVENANCE.mediaDisclaimer}
-                  </p>
                 </div>
 
                 <div className="pt-4 border-t border-white/12 space-y-1.5 text-xs text-ivory/70">
                   <p className="text-ivory font-medium">{BRAND_CONFIG.tagline}</p>
                   <p>{BRAND_CONFIG.location}</p>
-                  <p className="pt-1 text-ivory/62">
-                    DEMO MODE · {DEMO_MODE_CONFIG.appVersion} ({DEMO_MODE_CONFIG.phaseLabel})
-                  </p>
                 </div>
               </div>
             </div>

@@ -85,6 +85,7 @@ export const PUBLIC_SECONDARY_NAV: NavLinkItem[] = [
   { to: ROUTES.stories, label: 'Stories' },
   { to: ROUTES.films, label: 'Cinematic Films' },
   { to: ROUTES.packages, label: 'Packages' },
+  { to: ROUTES.booking, label: 'Enquiry' },
   { to: ROUTES.contact, label: 'Contact' },
 ];
 
@@ -95,39 +96,7 @@ export const FULLSCREEN_OVERLAY_NAV: NavLinkItem[] = [
   { to: ROUTES.stories, label: 'Stories' },
   { to: ROUTES.films, label: 'Cinematic Films' },
   { to: ROUTES.packages, label: 'Packages' },
+  { to: ROUTES.booking, label: 'Enquiry Form' },
   { to: ROUTES.about, label: 'About' },
   { to: ROUTES.contact, label: 'Contact' },
-];
-
-export const WORKSPACE_LINKS: NavLinkItem[] = [
-  { to: ROUTES.clientLogin, label: 'Client Lounge' },
-  { to: ROUTES.adminLogin, label: 'Studio Manager (Demo Portal)' },
-];
-
-/**
- * Planned policy routes listed in Master Project Specification v1.0.
- * Rendered as non-interactive labels only until legal policies are finalized.
- */
-export const FUTURE_POLICY_LABELS: readonly { label: string; plannedPath: string }[] = [
-  { label: 'Privacy Policy', plannedPath: '/privacy' },
-  { label: 'Terms of Service', plannedPath: '/terms' },
-  { label: 'Cancellation & Refund', plannedPath: '/cancellation-refund' },
-  { label: 'Booking Policy', plannedPath: '/booking-policy' },
-  { label: 'Media Consent', plannedPath: '/media-consent' },
-  { label: 'Cookies', plannedPath: '/cookies' },
-  { label: 'Accessibility', plannedPath: '/accessibility' },
-] as const;
-
-export const CLIENT_NAV_ITEMS: NavLinkItem[] = [
-  { to: ROUTES.clientHome, end: true, label: 'Overview' },
-  { to: ROUTES.clientGallery, label: 'Proofing Gallery' },
-  { to: ROUTES.clientDeliverables, label: 'Deliverables' },
-  { to: ROUTES.clientTimeline, label: 'Shoot Timeline' },
-];
-
-export const ADMIN_NAV_ITEMS: NavLinkItem[] = [
-  { to: ROUTES.adminHome, end: true, label: 'Overview' },
-  { to: ROUTES.adminBookings, label: 'Bookings' },
-  { to: ROUTES.adminClients, label: 'Clients' },
-  { to: ROUTES.adminDeliveries, label: 'Deliveries' },
 ];

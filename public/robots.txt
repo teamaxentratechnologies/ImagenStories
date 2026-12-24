@@ -1,4 +1,2 @@
-# Demo environment only — discourage public indexing.
-# Note: robots.txt is NOT a privacy or security control.
 User-agent: *
-Disallow: /
+Allow: /

@@ -4,9 +4,9 @@ import { AnimatePresence, motion } from 'motion/react';
 import { FEATURED_STORIES } from '../../data/mockData';
 import { StoryCategory, StoryItem } from '../../types';
 import { MOTION_EASING } from '../../config/motion';
+import { CONTENT_PROVENANCE } from '../../config/designSystem';
 import { getWhatsAppLinkProps } from '../../config/whatsapp';
 import { useDocumentMeta } from '../../hooks/useDocumentMeta';
-import { DemoNoticeBanner } from '../../components/shared/DemoNoticeBanner';
 import { Breadcrumbs } from '../../components/shared/Breadcrumbs';
 import { ROUTES } from '../../config/routes';
 import { Button } from '../../components/ui/Button';
@@ -26,8 +26,9 @@ export function PortfolioPage() {
   const [activeStory, setActiveStory] = useState<StoryItem | null>(null);
 
   useDocumentMeta({
-    title: 'Portfolio Showcase | Imagen Stories',
-    description: 'Filterable demonstration portfolio archive for Imagen Stories Pune.',
+    title: 'Portfolio | Imagen Stories Pune',
+    description:
+      'Browse editorial photography studies across weddings, pre-wedding sessions, portraits, and receptions from Imagen Stories in Pune, Maharashtra.',
   });
 
   const visibleStories = useMemo(() => {
@@ -50,8 +51,8 @@ export function PortfolioPage() {
           <h1 className="font-serif-display text-4xl md:text-5xl mt-3 leading-[1.08]">
             Still monographs &amp; visual essays
           </h1>
-          <p className="mt-4 text-sm md:text-base text-ivory/70 max-w-2xl leading-relaxed">
-            A curated index of heritage weddings, bridal studies, Sahyadri pre-wedding sessions, and
+          <p className="mt-4 text-sm md:text-base text-ivory/75 max-w-2xl leading-relaxed">
+            A curated index of heritage weddings, bridal studies, outdoor pre-wedding sessions, and
             candlelit receptions across Pune and Maharashtra.
           </p>
 
@@ -83,15 +84,11 @@ export function PortfolioPage() {
       </section>
 
       <section className="max-w-[1320px] mx-auto px-5 md:px-10 py-12 md:py-16 space-y-8">
-        <DemoNoticeBanner
-          label="Fictional Demo Archive · F05 Planned"
-          message="Portfolio entries, sample credits, and photographs shown here are replaceable fictional placeholder references — not actual Imagen Stories client commissions."
-        />
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 pb-4 border-b border-charcoal/10 text-xs text-charcoal-soft">
           <span className="tabular-nums">
-            Showing {visibleStories.length} {visibleStories.length === 1 ? 'story' : 'stories'}
+            Showing {visibleStories.length} {visibleStories.length === 1 ? 'study' : 'studies'}
           </span>
-          <span>Click any frame to open fullscreen monograph view</span>
+          <span>{CONTENT_PROVENANCE.mediaDisclaimer}</span>
         </div>
 
         <motion.div
@@ -130,14 +127,12 @@ export function PortfolioPage() {
                     <div className="flex flex-wrap items-center gap-2 text-xs text-charcoal-soft">
                       <span>{story.category}</span>
                       <span aria-hidden="true">·</span>
-                      <span className="tabular-nums">{story.date}</span>
+                      <span>{story.season}</span>
                     </div>
                     <h2 className="font-serif-display text-2xl text-obsidian mt-1 group-hover:text-champagne-text transition-colors">
                       {story.title}
                     </h2>
-                    <p className="text-xs text-charcoal-soft mt-1">
-                      {story.coupleOrSubject} · {story.location}
-                    </p>
+                    <p className="text-xs text-charcoal-soft mt-1">{story.location}</p>
                   </div>
                 </button>
               </motion.article>
@@ -147,20 +142,28 @@ export function PortfolioPage() {
 
         <div className="pt-10 border-t border-charcoal/12 flex flex-col md:flex-row md:items-center md:justify-between gap-5">
           <div>
-            <h2 className="font-serif-display text-3xl text-obsidian">Inspired by these frames?</h2>
+            <h2 className="font-serif-display text-3xl text-obsidian">
+              Planning your celebration?
+            </h2>
             <p className="text-sm text-charcoal-soft mt-1.5">
-              Connect with Imagen Stories on WhatsApp to check availability and package options.
+              Submit an enquiry or message Imagen Stories on WhatsApp to check availability and
+              request recent work samples.
             </p>
           </div>
-          <Button
-            {...getWhatsAppLinkProps()}
-            variant="obsidian"
-            size="lg"
-            aria-label="Book Now on WhatsApp (opens in a new tab)"
-          >
-            Book Now
-            <ArrowRight className="w-4 h-4" aria-hidden="true" />
-          </Button>
+          <div className="flex flex-wrap items-center gap-3">
+            <Button to={ROUTES.booking} variant="obsidian" size="lg">
+              Send Enquiry
+              <ArrowRight className="w-4 h-4" aria-hidden="true" />
+            </Button>
+            <Button
+              {...getWhatsAppLinkProps()}
+              variant="outline-dark"
+              size="lg"
+              aria-label="Chat on WhatsApp (opens in a new tab)"
+            >
+              WhatsApp Us
+            </Button>
+          </div>
         </div>
       </section>
 
@@ -168,9 +171,7 @@ export function PortfolioPage() {
         open={Boolean(activeStory)}
         onClose={() => setActiveStory(null)}
         title={activeStory?.title}
-        subtitle={
-          activeStory ? `${activeStory.coupleOrSubject} · ${activeStory.location}` : undefined
-        }
+        subtitle={activeStory ? `${activeStory.category} · ${activeStory.location}` : undefined}
         tone="dark"
       >
         {activeStory && (
@@ -182,27 +183,22 @@ export function PortfolioPage() {
               fallbackTitle={activeStory.title}
             />
             <p className="text-sm text-ivory/80 leading-relaxed">{activeStory.excerpt}</p>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-4 border-t border-white/10 text-xs text-ivory/75 tabular-nums">
-              <div>
-                <p className="text-ivory/65 mb-0.5">Camera &amp; Lens</p>
-                <p>
-                  {activeStory.cameraSpec} · {activeStory.lensSpec}
-                </p>
-              </div>
-              <div>
-                <p className="text-ivory/65 mb-0.5">Production Credits</p>
-                <p>{activeStory.credits}</p>
-              </div>
+            <div className="pt-4 border-t border-white/10 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 text-xs text-ivory/70">
+              <span>{activeStory.season}</span>
+              <span>{activeStory.credits}</span>
             </div>
-            <div className="pt-2">
+            <div className="pt-2 flex flex-wrap gap-3">
+              <Button to={ROUTES.booking} variant="gold" size="md">
+                Send Enquiry
+                <ArrowRight className="w-4 h-4" aria-hidden="true" />
+              </Button>
               <Button
                 {...getWhatsAppLinkProps()}
-                variant="gold"
+                variant="outline-light"
                 size="md"
-                aria-label="Book Now on WhatsApp (opens in a new tab)"
+                aria-label="Chat on WhatsApp (opens in a new tab)"
               >
-                Book Now
-                <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                WhatsApp Us
               </Button>
             </div>
           </div>

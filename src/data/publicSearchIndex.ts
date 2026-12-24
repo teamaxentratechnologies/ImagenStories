@@ -1,4 +1,4 @@
-import { PLANNED_ROUTE_REGISTRY, ROUTES } from '../config/routes';
+import { PUBLIC_ROUTE_LIST, ROUTES } from '../config/routes';
 import { PHOTOGRAPHY_SERVICES } from './servicesCatalogue';
 
 export type PublicSearchItemKind = 'page' | 'service';
@@ -23,78 +23,66 @@ interface PublicPageMeta {
 const PUBLIC_PAGE_META: Record<string, PublicPageMeta> = {
   [ROUTES.home]: {
     title: 'Home',
-    category: 'Public Website',
-    description: 'Imagen Stories overview, editorial preview, and photography catalogue entry.',
+    category: 'Website',
+    description: 'Imagen Stories overview, featured frames, films, and photography services.',
     keywords: ['home', 'imagen stories', 'pune', 'photography', 'cinematography'],
   },
   [ROUTES.about]: {
     title: 'About Imagen Stories',
     category: 'Studio',
-    description: 'Brand preview, founder Dalvi Yash Vilas profile placeholder, and studio ethos.',
+    description: 'About Imagen Stories, founder Dalvi Yash Vilas, and our photography ethos.',
     keywords: ['about', 'founder', 'dalvi yash vilas', 'pune', 'studio'],
   },
   [ROUTES.services]: {
     title: 'All Photography Services',
-    category: 'Services Catalogue',
+    category: 'Services',
     description: 'Browse all 11 photography and cinematic filmmaking disciplines.',
-    keywords: ['services', 'catalogue', 'all services', '11 disciplines', 'photography'],
+    keywords: ['services', 'catalogue', 'all services', 'photography', 'videography'],
   },
   [ROUTES.portfolio]: {
     title: 'Portfolio Showcase',
     category: 'Archive',
-    description: 'Filterable still monographs and editorial showcase preview.',
-    keywords: ['portfolio', 'gallery', 'archive', 'monographs', 'showcase'],
+    description: 'Filterable photography showcase across weddings, pre-weddings, and editorials.',
+    keywords: ['portfolio', 'gallery', 'archive', 'weddings', 'showcase'],
   },
   [ROUTES.stories]: {
     title: 'Visual Stories',
     category: 'Journal',
-    description: 'Long-form visual storytelling chapters and celebration previews.',
+    description: 'Long-form visual storytelling essays and celebration frames.',
     keywords: ['stories', 'journal', 'editorial', 'chapters'],
   },
   [ROUTES.films]: {
     title: 'Cinematic Films',
     category: 'Cinema & Motion',
-    description: 'Narrative wedding films and showreel preview stills.',
-    keywords: ['films', 'showreel', 'cinema', 'video', 'reels'],
+    description: 'Narrative wedding films and cinematic showreel concepts.',
+    keywords: ['films', 'showreel', 'cinema', 'video', 'videography'],
   },
   [ROUTES.packages]: {
-    title: 'Packages & Commissions',
-    category: 'Pricing Preview',
-    description: 'Illustrative demo packages and collection structures.',
-    keywords: ['packages', 'pricing', 'collections', 'commissions', 'investment'],
+    title: 'Packages & Collections',
+    category: 'Collections',
+    description: 'Tailored photography and filmmaking collection structures.',
+    keywords: ['packages', 'pricing', 'collections', 'quote', 'investment'],
   },
   [ROUTES.booking]: {
-    title: 'Booking & Enquiry',
-    category: 'Planning',
-    description: 'Synthetic fixture-only booking and enquiry diagnostic preview.',
-    keywords: ['booking', 'enquiry', 'inquire', 'reserve', 'book now'],
+    title: 'Enquiry Form',
+    category: 'Booking',
+    description: 'Submit your event details to enquire with Imagen Stories on WhatsApp.',
+    keywords: ['booking', 'enquiry', 'inquire', 'whatsapp', 'book now', 'availability'],
   },
   [ROUTES.contact]: {
     title: 'Contact',
     category: 'Studio',
-    description: 'Pune location details, Instagram link, and pending official contact status.',
-    keywords: ['contact', 'instagram', 'pune', 'location', 'email', 'phone'],
+    description: 'Pune location details, WhatsApp contact, Instagram link, and enquiry form.',
+    keywords: ['contact', 'instagram', 'pune', 'whatsapp', 'location'],
   },
 };
 
-/**
- * Builds a strictly public-only search index derived from:
- * - Active implemented public routes in `PLANNED_ROUTE_REGISTRY`
- * - Expanded canonical detail URLs for all 11 services in `PHOTOGRAPHY_SERVICES`
- *
- * Excludes all private portal routes (/client*, /admin*), auth routes,
- * planned/unimplemented routes, wildcards, and dynamic templates.
- */
 export function buildPublicSearchIndex(): PublicSearchItem[] {
   const seenPaths = new Set<string>();
   const items: PublicSearchItem[] = [];
 
-  for (const entry of PLANNED_ROUTE_REGISTRY) {
-    if (entry.status !== 'active_f01') continue;
-    if (entry.accessScope !== 'public') continue;
-    if (entry.path === '*' || entry.path.includes(':')) continue;
-    if (entry.path.startsWith('/client') || entry.path.startsWith('/admin')) continue;
-
+  for (const entry of PUBLIC_ROUTE_LIST) {
+    if (entry.path.includes(':')) continue;
     const meta = PUBLIC_PAGE_META[entry.path];
     if (!meta || seenPaths.has(entry.path)) continue;
 

@@ -70,7 +70,6 @@ export const MOTION_DURATIONS = {
   curtainSec: 0.34,
   preloaderMinMs: 280,
   preloaderMaxMs: 850,
-  portalEntranceSec: 0.24,
   megaMenuSec: 0.24,
   overlaySec: 0.32,
   counterSec: 1.05,
@@ -80,7 +79,6 @@ export const MOTION_STAGGER = {
   wordsSec: 0.045,
   cardsSec: 0.075,
   navItemsSec: 0.035,
-  portalCardsSec: 0.04,
 } as const;
 
 export const MOTION_PROFILES: Record<MotionProfileId, MotionProfile> = {

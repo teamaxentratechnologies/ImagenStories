@@ -2,9 +2,7 @@ import { PhotographyService } from '../types';
 import { BRAND_IMAGES } from './mockData';
 
 /**
- * Centralized Phase F01.2 catalogue containing exactly 11 Imagen Stories services.
- * All visual assets and descriptions are replaceable demonstration references,
- * not actual published client commissions.
+ * Centralized catalogue containing all 11 Imagen Stories services.
  */
 export const PHOTOGRAPHY_SERVICES: PhotographyService[] = [
   {
@@ -20,10 +18,9 @@ export const PHOTOGRAPHY_SERVICES: PhotographyService[] = [
     mediaRef: {
       type: 'photo',
       imageUrl: BRAND_IMAGES.heroCourtyard,
-      alt: 'Demo placeholder image for Wedding Photography service',
-      caption: 'Replaceable demo reference — courtyard celebration concept',
+      alt: 'Representative courtyard wedding photography frame in golden hour light',
+      caption: 'Representative visual — courtyard celebration concept',
       plateCode: 'IS-01',
-      isDemoPlaceholder: true,
     },
     seo: {
       title: 'Wedding Photography in Pune | Imagen Stories',
@@ -31,7 +28,7 @@ export const PHOTOGRAPHY_SERVICES: PhotographyService[] = [
         'Luxury editorial wedding photography in Pune and Maharashtra. Documenting heritage venues and multi-day celebrations with timeless color grading.',
     },
     typicalDeliverables: [
-      'Curated high-resolution editorial gallery (planned online proofing)',
+      'Curated high-resolution editorial gallery',
       'Digital preview selection within the first week',
       'Optional archival linen-bound album layout',
     ],
@@ -50,10 +47,9 @@ export const PHOTOGRAPHY_SERVICES: PhotographyService[] = [
     mediaRef: {
       type: 'photo',
       imageUrl: BRAND_IMAGES.sahyadriPrewedding,
-      alt: 'Demo placeholder image for Pre-Wedding Photography service',
-      caption: 'Replaceable demo reference — Sahyadri ridge sunrise concept',
+      alt: 'Representative outdoor pre-wedding photography frame at sunrise',
+      caption: 'Representative visual — Sahyadri ridge sunrise concept',
       plateCode: 'IS-02',
-      isDemoPlaceholder: true,
     },
     seo: {
       title: 'Pre-Wedding Photography in Pune & Lonavala | Imagen Stories',
@@ -79,10 +75,9 @@ export const PHOTOGRAPHY_SERVICES: PhotographyService[] = [
     displayOrder: 3,
     mediaRef: {
       type: 'editorial-plate',
-      alt: 'Placeholder concept plate for Engagement Photography service',
-      caption: 'Editorial concept plate — replace with studio photography in later phase',
+      alt: 'Studio plate for Engagement Photography service',
+      caption: 'Editorial studio plate — request sample frames on WhatsApp',
       plateCode: 'IS-03',
-      isDemoPlaceholder: true,
     },
     seo: {
       title: 'Engagement Photography in Pune | Imagen Stories',
@@ -92,7 +87,7 @@ export const PHOTOGRAPHY_SERVICES: PhotographyService[] = [
     typicalDeliverables: [
       'Full ceremony and cocktail coverage highlights',
       'Formal family portraits composed cleanly',
-      'Private digital viewing archive (planned)',
+      'Curated digital viewing gallery',
     ],
     planningLeadTime: 'Recommended 4–8 weeks before ceremony',
   },
@@ -108,10 +103,9 @@ export const PHOTOGRAPHY_SERVICES: PhotographyService[] = [
     displayOrder: 4,
     mediaRef: {
       type: 'editorial-plate',
-      alt: 'Placeholder concept plate for Birthday Photography service',
-      caption: 'Editorial concept plate — replace with milestone event imagery in later phase',
+      alt: 'Studio plate for Birthday Photography service',
+      caption: 'Editorial studio plate — request sample frames on WhatsApp',
       plateCode: 'IS-04',
-      isDemoPlaceholder: true,
     },
     seo: {
       title: 'Birthday Photography in Pune | Imagen Stories',
@@ -137,10 +131,9 @@ export const PHOTOGRAPHY_SERVICES: PhotographyService[] = [
     displayOrder: 5,
     mediaRef: {
       type: 'editorial-plate',
-      alt: 'Placeholder concept plate for Maternity Photography service',
-      caption: 'Editorial concept plate — replace with atelier maternity study in later phase',
+      alt: 'Studio plate for Maternity Photography service',
+      caption: 'Editorial studio plate — request sample frames on WhatsApp',
       plateCode: 'IS-05',
-      isDemoPlaceholder: true,
     },
     seo: {
       title: 'Maternity Photography Studio in Pune | Imagen Stories',
@@ -166,10 +159,9 @@ export const PHOTOGRAPHY_SERVICES: PhotographyService[] = [
     displayOrder: 6,
     mediaRef: {
       type: 'editorial-plate',
-      alt: 'Placeholder concept plate for Newborn and Baby Photography service',
-      caption: 'Editorial concept plate — replace with lifestyle newborn study in later phase',
+      alt: 'Studio plate for Newborn and Baby Photography service',
+      caption: 'Editorial studio plate — request sample frames on WhatsApp',
       plateCode: 'IS-06',
-      isDemoPlaceholder: true,
     },
     seo: {
       title: 'Newborn & Baby Photography in Pune | Imagen Stories',
@@ -196,10 +188,9 @@ export const PHOTOGRAPHY_SERVICES: PhotographyService[] = [
     mediaRef: {
       type: 'photo',
       imageUrl: BRAND_IMAGES.editorialBride,
-      alt: 'Demo placeholder image for Fashion and Model Photography service',
-      caption: 'Replaceable demo reference — studio silk & window light concept',
+      alt: 'Representative studio fashion and bridal portrait in soft window light',
+      caption: 'Representative visual — studio silk & window light concept',
       plateCode: 'IS-07',
-      isDemoPlaceholder: true,
     },
     seo: {
       title: 'Fashion & Model Photography in Pune | Imagen Stories',
@@ -226,11 +217,9 @@ export const PHOTOGRAPHY_SERVICES: PhotographyService[] = [
     mediaRef: {
       type: 'photo',
       imageUrl: BRAND_IMAGES.neutralDemoPortrait,
-      alt: 'Neutral demo placeholder portrait for Portrait Photography service — not an actual photograph of Dalvi Yash Vilas',
-      caption:
-        'Neutral demo placeholder portrait — replace with verified studio work in a later phase',
+      alt: 'Representative studio portrait study',
+      caption: 'Representative visual — editorial studio portrait concept',
       plateCode: 'IS-08',
-      isDemoPlaceholder: true,
     },
     seo: {
       title: 'Portrait Photography in Pune | Imagen Stories',
@@ -257,10 +246,9 @@ export const PHOTOGRAPHY_SERVICES: PhotographyService[] = [
     mediaRef: {
       type: 'photo',
       imageUrl: BRAND_IMAGES.receptionNight,
-      alt: 'Demo placeholder image for Event Photography service',
-      caption: 'Replaceable demo reference — candlelit evening hospitality concept',
+      alt: 'Representative candlelit evening event photography frame',
+      caption: 'Representative visual — candlelit evening hospitality concept',
       plateCode: 'IS-09',
-      isDemoPlaceholder: true,
     },
     seo: {
       title: 'Event Photography in Pune | Imagen Stories',
@@ -287,10 +275,9 @@ export const PHOTOGRAPHY_SERVICES: PhotographyService[] = [
     mediaRef: {
       type: 'photo',
       imageUrl: BRAND_IMAGES.cinemaFilm,
-      alt: 'Demo placeholder image for Cinematic Videography service',
-      caption: 'Replaceable demo reference — anamorphic evening film unit concept',
+      alt: 'Representative evening cinema production frame',
+      caption: 'Representative visual — evening cinema unit concept',
       plateCode: 'IS-10',
-      isDemoPlaceholder: true,
     },
     seo: {
       title: 'Cinematic Videography in Pune | Imagen Stories',
@@ -300,7 +287,7 @@ export const PHOTOGRAPHY_SERVICES: PhotographyService[] = [
     typicalDeliverables: [
       '4K graded teaser and feature narrative cut',
       'Clean ambient sound capture and licensed score mix',
-      'Vertical companion cut for social sharing (planned)',
+      'Vertical companion cut for social sharing on request',
     ],
     planningLeadTime: 'Recommended 4–9 months for peak wedding seasons',
   },
@@ -316,10 +303,9 @@ export const PHOTOGRAPHY_SERVICES: PhotographyService[] = [
     displayOrder: 11,
     mediaRef: {
       type: 'editorial-plate',
-      alt: 'Placeholder concept plate for Drone Photography service',
-      caption: 'Editorial concept plate — replace with licensed aerial frame in later phase',
+      alt: 'Studio plate for Drone Photography service',
+      caption: 'Editorial studio plate — request aerial samples on WhatsApp',
       plateCode: 'IS-11',
-      isDemoPlaceholder: true,
     },
     seo: {
       title: 'Drone Photography & Aerial Film in Pune | Imagen Stories',

@@ -30,11 +30,11 @@ const LIGHT_TOP_ROUTES = new Set<string>([ROUTES.booking]);
  * - Full-screen obsidian navigation overlay (desktop & mobile)
  * - Public-only local website search overlay
  * - Seamless editorial page transitions synced with MotionProvider
- * - Complete premium footer with all 11 services & planned policy labels
+ * - Complete editorial footer with all 11 services and enquiry links
  * - Reduced-motion-aware back-to-top control
  *
  * Invalidates open navigation state during render whenever route, history key,
- * or desktop breakpoint changes so stale overlays can never reopen (F02-R03).
+ * or desktop breakpoint changes so stale overlays can never reopen.
  */
 export function PublicLayout() {
   const location = useLocation();

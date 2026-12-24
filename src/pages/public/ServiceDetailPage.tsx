@@ -6,7 +6,6 @@ import { ROUTES } from '../../config/routes';
 import { getWhatsAppLinkProps } from '../../config/whatsapp';
 import { useDocumentMeta } from '../../hooks/useDocumentMeta';
 import { ServiceMediaVisual } from '../../components/shared/ServiceMediaVisual';
-import { DemoNoticeBanner } from '../../components/shared/DemoNoticeBanner';
 import { Breadcrumbs } from '../../components/shared/Breadcrumbs';
 import { ServiceCard } from '../../features/services/ServiceCard';
 import { Button } from '../../components/ui/Button';
@@ -85,17 +84,17 @@ export function ServiceDetailPage() {
               </div>
 
               <div className="mt-10 flex flex-wrap items-center gap-4">
+                <Button to={`${ROUTES.booking}?service=${service.slug}`} variant="gold" size="lg">
+                  Enquire Now
+                  <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                </Button>
                 <Button
                   {...getWhatsAppLinkProps({ serviceName: service.name })}
-                  variant="gold"
+                  variant="outline-light"
                   size="lg"
                   aria-label={`Book Now for ${service.name} on WhatsApp (opens in a new tab)`}
                 >
-                  Book Now
-                  <ArrowRight className="w-4 h-4" aria-hidden="true" />
-                </Button>
-                <Button to={ROUTES.packages} variant="outline-light" size="lg">
-                  View Packages
+                  Book on WhatsApp
                 </Button>
               </div>
             </div>
@@ -113,11 +112,6 @@ export function ServiceDetailPage() {
 
       {/* Detail Body */}
       <section className="max-w-[1320px] mx-auto px-5 md:px-10 py-14 md:py-20 space-y-14">
-        <DemoNoticeBanner
-          label="Planned Booking Workflow"
-          message="Service detail pages use replaceable demo content. Automated availability calendars, contract signing, and online deposits are scheduled for future phases."
-        />
-
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 pb-14 border-b border-charcoal/12">
           <div className="lg:col-span-7">
             <h2 className="font-serif-display text-3xl text-obsidian">Approach &amp; Direction</h2>

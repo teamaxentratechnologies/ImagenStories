@@ -54,7 +54,7 @@ export function ServiceMediaVisual({
 
       <div className="relative flex items-center justify-between text-[11px] tracking-[0.14em] uppercase text-champagne/90 tabular-nums">
         <span>{service.mediaRef.plateCode}</span>
-        <span>Demo Plate</span>
+        <span>Studio Plate</span>
       </div>
 
       <div className="relative">

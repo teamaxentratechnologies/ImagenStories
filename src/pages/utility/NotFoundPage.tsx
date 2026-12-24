@@ -21,7 +21,8 @@ export function NotFoundPage() {
         </p>
         <h1 className="font-serif-display text-5xl md:text-6xl leading-[1.06]">Page not found.</h1>
         <p className="text-sm md:text-[15px] text-ivory/75 leading-relaxed">
-          The route you requested does not exist in this Phase F01 Imagen Stories demo preview.
+          The page you requested could not be found. Return home or browse our photography and
+          filmmaking services.
         </p>
         <div className="pt-3 flex flex-wrap items-center justify-center gap-3">
           <Button variant="gold" size="md" to={ROUTES.home}>

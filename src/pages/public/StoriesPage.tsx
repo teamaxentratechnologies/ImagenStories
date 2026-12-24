@@ -5,7 +5,6 @@ import { CONTENT_PROVENANCE } from '../../config/designSystem';
 import { getWhatsAppLinkProps } from '../../config/whatsapp';
 import { StoryItem } from '../../types';
 import { useDocumentMeta } from '../../hooks/useDocumentMeta';
-import { DemoNoticeBanner } from '../../components/shared/DemoNoticeBanner';
 import { Breadcrumbs } from '../../components/shared/Breadcrumbs';
 import { ROUTES } from '../../config/routes';
 import { Button } from '../../components/ui/Button';
@@ -18,9 +17,9 @@ export function StoriesPage() {
   const stories = catalogueService.getStories();
 
   useDocumentMeta({
-    title: 'Visual Stories & Journal | Imagen Stories',
+    title: 'Visual Stories & Journal | Imagen Stories Pune',
     description:
-      'Long-form visual storytelling previews from Imagen Stories, showcasing placeholder editorial structure.',
+      'Curated narrative chapters showcasing weddings, portraits, and atmosphere from Imagen Stories in Pune, Maharashtra.',
   });
 
   return (
@@ -38,7 +37,7 @@ export function StoriesPage() {
           <h1 className="font-serif-display text-4xl md:text-5xl mt-3 leading-[1.08]">
             Visual stories
           </h1>
-          <p className="mt-4 text-sm md:text-base text-ivory/72 max-w-2xl leading-relaxed">
+          <p className="mt-4 text-sm md:text-base text-ivory/75 max-w-2xl leading-relaxed">
             Curated narrative chapters presenting celebrations, portrait studies, and atmosphere
             across Pune and Maharashtra.
           </p>
@@ -46,10 +45,9 @@ export function StoriesPage() {
       </section>
 
       <section className="max-w-[1320px] mx-auto px-5 md:px-10 py-12 md:py-16 space-y-10">
-        <DemoNoticeBanner
-          label="Fictional Demo Stories · F05 Planned"
-          message={CONTENT_PROVENANCE.storiesDisclaimer}
-        />
+        <p className="text-xs text-charcoal-soft pb-4 border-b border-charcoal/10">
+          {CONTENT_PROVENANCE.storiesDisclaimer}
+        </p>
 
         <div className="divide-y divide-charcoal/12">
           {stories.map((story, idx) => (
@@ -69,7 +67,7 @@ export function StoriesPage() {
                   >
                     <MediaFrame
                       src={story.imageUrl}
-                      alt={`Placeholder story frame: ${story.title}`}
+                      alt={story.title}
                       aspectClass="aspect-[16/10]"
                       imgClassName="group-hover:scale-[1.02]"
                       fallbackTitle={story.title}
@@ -79,7 +77,7 @@ export function StoriesPage() {
               </div>
               <EditorialReveal className={`lg:col-span-6 ${idx % 2 === 1 ? 'lg:order-1' : ''}`}>
                 <p className="text-xs text-champagne-text tabular-nums">
-                  Chapter {String(idx + 1).padStart(2, '0')} · {story.category} · {story.date}
+                  Chapter {String(idx + 1).padStart(2, '0')} · {story.category} · {story.season}
                 </p>
                 <h2 className="font-serif-display text-3xl text-obsidian mt-2 leading-snug">
                   <button
@@ -93,9 +91,7 @@ export function StoriesPage() {
                 <p className="text-sm text-charcoal-soft mt-3 leading-relaxed max-w-lg">
                   {story.excerpt}
                 </p>
-                <p className="mt-4 text-xs text-charcoal-soft">
-                  {story.coupleOrSubject} · {story.location}
-                </p>
+                <p className="mt-4 text-xs text-charcoal-soft">{story.location}</p>
               </EditorialReveal>
             </article>
           ))}
@@ -105,18 +101,24 @@ export function StoriesPage() {
           <div>
             <h2 className="font-serif-display text-3xl text-obsidian">Begin your own story</h2>
             <p className="text-sm text-charcoal-soft mt-1.5">
-              Message Imagen Stories on WhatsApp to discuss dates, locations, and packages.
+              Send an enquiry or message Imagen Stories on WhatsApp to discuss dates, locations, and
+              packages.
             </p>
           </div>
-          <Button
-            {...getWhatsAppLinkProps()}
-            variant="obsidian"
-            size="lg"
-            aria-label="Book Now on WhatsApp (opens in a new tab)"
-          >
-            Book Now
-            <ArrowRight className="w-4 h-4" aria-hidden="true" />
-          </Button>
+          <div className="flex flex-wrap items-center gap-3">
+            <Button to={ROUTES.booking} variant="obsidian" size="lg">
+              Send Enquiry
+              <ArrowRight className="w-4 h-4" aria-hidden="true" />
+            </Button>
+            <Button
+              {...getWhatsAppLinkProps()}
+              variant="outline-dark"
+              size="lg"
+              aria-label="Chat on WhatsApp (opens in a new tab)"
+            >
+              WhatsApp Us
+            </Button>
+          </div>
         </div>
       </section>
 
@@ -125,9 +127,7 @@ export function StoriesPage() {
         onClose={() => setSelectedStory(null)}
         title={selectedStory?.title}
         subtitle={
-          selectedStory
-            ? `${selectedStory.coupleOrSubject} · ${selectedStory.location} · Placeholder Story`
-            : undefined
+          selectedStory ? `${selectedStory.category} · ${selectedStory.location}` : undefined
         }
         tone="dark"
       >
@@ -140,18 +140,21 @@ export function StoriesPage() {
               fallbackTitle={selectedStory.title}
             />
             <p className="text-sm text-ivory/80 leading-relaxed">{selectedStory.excerpt}</p>
-            <p className="text-xs text-ivory/60 pt-3 border-t border-white/10 tabular-nums">
-              {selectedStory.cameraSpec} · {selectedStory.lensSpec} · {selectedStory.credits}
+            <p className="text-xs text-ivory/65 pt-3 border-t border-white/10">
+              {selectedStory.season} · {selectedStory.credits}
             </p>
-            <div>
+            <div className="flex flex-wrap gap-3">
+              <Button to={ROUTES.booking} variant="gold" size="md">
+                Send Enquiry
+                <ArrowRight className="w-4 h-4" aria-hidden="true" />
+              </Button>
               <Button
                 {...getWhatsAppLinkProps()}
-                variant="gold"
+                variant="outline-light"
                 size="md"
-                aria-label="Book Now on WhatsApp (opens in a new tab)"
+                aria-label="Chat on WhatsApp (opens in a new tab)"
               >
-                Book Now
-                <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                WhatsApp Us
               </Button>
             </div>
           </div>
